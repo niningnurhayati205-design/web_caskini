@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIGA KARYA | Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">TIGA<span>KARYA.</span></h2>
+
+        <div class="search">
+            <input type="text" id="search" placeholder="Cari produk...">
+        </div>
+
+        <div class="nav-menu">
+            <button onclick="showCart()">🛒 Keranjang (<span id="count">0</span>)</button>
+            <button onclick="showLogin()">Admin</button>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="subtitle">SELAMAT DATANG DI TIGA KARYA</p>
+        <h1>Belanja Mudah,<br>Produk Berkualitas.</h1>
+        <p>Mesin pencacah rumput, hiasan dinding besi, dan sablon kaos DTF.</p>
+        <a href="#produk" class="hero-btn">Belanja Sekarang →</a>
+    </div>
+</section>
+
+<section class="container" id="produk">
+    <div class="section-title">
+        <h2>Produk Kami</h2>
+        <p>Temukan produk unggulan dari Tiga Karya.</p>
+    </div>
+
+    <div class="categories" id="categories"></div>
+
+    <div class="product-grid" id="products"></div>
+</section>
+
+<section class="about">
+    <h2>Tentang Kami</h2>
+    <p>
+        Tiga Karya merupakan usaha kreatif yang dikembangkan
+        oleh siswa jurusan Rekayasa Perangkat Lunak.
+        Kami menyediakan produk teknologi, dekorasi,
+        dan fashion dengan mengutamakan kualitas serta pelayanan.
+    </p>
+</section>
+
+<section class="advantages">
+    <div>
+        <h3>⚙️ Produk Teknologi</h3>
+        <p>Mesin pencacah rumput.</p>
+    </div>
+    <div>
+        <h3>🎨 Produk Kreatif</h3>
+        <p>Hiasan dinding dari besi.</p>
+    </div>
+    <div>
+        <h3>👕 Fashion Custom</h3>
+        <p>Sablon kaos DTF.</p>
+    </div>
+</section>
+
+<footer>
+    <h2>TIGA KARYA.</h2>
+    <p>Marketplace Produk Kreatif dan Teknologi</p>
+    <p>© 2026 Tiga Karya</p>
+</footer>
+
+<!-- KERANJANG -->
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal('cartModal')">×</button>
+        <h2>Keranjang Belanja</h2>
+        <div id="cartItems"></div>
+        <div class="total">
+            <b>Total:</b>
+            <b id="total">Rp0</b>
+        </div>
+        <button class="primary" onclick="checkout()">Checkout</button>
+    </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal('checkoutModal')">×</button>
+        <h2>Data Pembeli</h2>
+
+        <form id="checkoutForm">
+            <label>Nama Lengkap</label>
+            <input name="nama" required>
+
+            <label>Nomor WhatsApp</label>
+            <input name="telepon" type="tel" required>
+
+            <label>Alamat Lengkap</label>
+            <textarea name="alamat" required></textarea>
+
+            <label>Metode Pembayaran</label>
+            <select name="pembayaran">
+                <option>COD (Simulasi)</option>
+                <option>Transfer Bank (Simulasi)</option>
+            </select>
+
+            <button class="primary">Buat Pesanan</button>
+        </form>
+    </div>
+</div>
+
+<!-- LOGIN ADMIN -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal('loginModal')">×</button>
+        <h2>Login Admin</h2>
+
+        <form id="loginForm">
+            <label>Username</label>
+            <input name="username" required>
+
+            <label>Password</label>
+            <input name="password" type="password" required>
+
+            <button class="primary">Login</button>
+        </form>
+
+        <p class="hint">Demo: admin / admin123</p>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<section class="admin" id="admin">
+    <h2>Dashboard Admin</h2>
+    <p id="stats"></p>
+    <button class="primary" onclick="addProduct()">+ Tambah Produk</button>
+    <div id="orders"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
